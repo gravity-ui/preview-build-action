@@ -10,6 +10,9 @@ inputs:
     description: Node.js version used for building static
     required: false
     default: '14'
+  node-version-file:
+    description: File containing Node.js version to use for running linters, tests, etc
+    required: false
 
 runs:
   using: composite
@@ -21,6 +24,7 @@ runs:
   - name: Setup Node
     uses: actions/setup-node@v4
     with:
+      node-version-file: ${{ inputs.node-version-file }}
       node-version: ${{ inputs.node-version }}
   - name: Install Packages
     run: npm ci

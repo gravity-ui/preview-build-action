@@ -7,6 +7,7 @@ It's the first action of sequence "Build -> Deploy".
 
 - `pr` (optional) - PR number. Default: action grabs it from the workflow event.
 - `node-version` (optional) - Node.js version used to build static files. Default: 14.
+- `node-version-file`, (optional) - which file containing node version to use for running unit tests. If node-version and node-version-file are both provided the action will use version from node-version.
 
 ## Example
 
