@@ -11,7 +11,7 @@ inputs:
     required: false
     default: '14'
   node-version-file:
-    description: File containing Node.js version to use for running linters, tests, etc
+    description: File containing Node.js version used for building static
     required: false
 
 runs:
