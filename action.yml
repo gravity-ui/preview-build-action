@@ -17,11 +17,11 @@ runs:
   using: composite
   steps:
   - name: Checkout
-    uses: actions/checkout@v4
+    uses: actions/checkout@v5
     with:
       fetch-depth: 0
   - name: Setup Node
-    uses: actions/setup-node@v4
+    uses: actions/setup-node@v6
     with:
       node-version-file: ${{ inputs.node-version-file }}
       node-version: ${{ inputs.node-version }}
@@ -32,7 +32,7 @@ runs:
     run: "npx --no-install storybook build || npx --no-install sb build || npx --no-install build-storybook"
     shell: bash
   - name: Create Static Artifact
-    uses: actions/upload-artifact@v4
+    uses: actions/upload-artifact@v5
     with:
       name: static
       path: ./storybook-static
@@ -45,7 +45,7 @@ runs:
       echo $pr > ./pr-id.txt
     shell: bash
   - name: Create PR Artifact
-    uses: actions/upload-artifact@v4
+    uses: actions/upload-artifact@v5
     with:
       name: pr
       path: ./pr-id.txt
