@@ -9,7 +9,6 @@ inputs:
   node-version:
     description: Node.js version used for building static
     required: false
-    default: '14'
   node-version-file:
     description: File containing Node.js version used for building static
     required: false
